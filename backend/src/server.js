@@ -11,8 +11,20 @@ import { requireAuth, allowRoles } from './middleware.js';
    APP SETUP
 ========================================================= */
 const app = express();
+
 app.use(helmet());
-app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }));
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://alemania-room-food.vercel.app',
+];
+
+app.use(cors({
+  origin: allowedOrigins,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
 app.use(express.json({ limit: '200kb' }));
 app.use(morgan('dev'));
 
