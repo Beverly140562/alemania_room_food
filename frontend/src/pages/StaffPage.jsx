@@ -11,8 +11,10 @@ function StaffPage({ staff, setStaff }) {
   const [error, setError] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [filter, setFilter] = useState('All');
+  
 
   useEffect(() => {
     authClient.auth.getSession().then(({ data }) => setSession(data.session));
@@ -78,9 +80,27 @@ function StaffPage({ staff, setStaff }) {
           <label>Email
             <input type="email" required value={email} onChange={e => setEmail(e.target.value)} />
           </label>
-          <label>Password
-            <input type="password" required value={password} onChange={e => setPassword(e.target.value)} />
-          </label>
+          <label>
+  Password
+
+  <div className="password-field">
+    <input
+      type={showPassword ? 'text' : 'password'}
+      required
+      value={password}
+      onChange={e => setPassword(e.target.value)}
+      placeholder="Enter your password"
+    />
+
+    <button
+      type="button"
+      className="password-toggle"
+      onClick={() => setShowPassword(prev => !prev)}
+    >
+      {showPassword ? 'Hide' : 'Show'}
+    </button>
+  </div>
+</label>
           <button className="primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         </form>
       </main>
@@ -133,11 +153,18 @@ function StaffPage({ staff, setStaff }) {
             <div className="order-items">
   {(o.order_items || []).map(i => (
     <div className="order-item" key={i.id}>
-      <img
-        src={i.image_url_snapshot || i.image_url || '/placeholder-food.png'}
-        alt={i.item_name_snapshot}
-        className="order-item-image"
-      />
+      {(i.image_url_snapshot || i.image_url) ? (
+  <img
+    src={i.image_url_snapshot || i.image_url}
+    alt={i.item_name_snapshot || 'Food item'}
+    className="order-item-image"
+    onError={(e) => {
+      e.currentTarget.style.display = 'none';
+    }}
+  />
+) : (
+  <div className="order-item-placeholder">🍽️</div>
+)}
 
       <div className="order-item-details">
         <strong>{i.item_name_snapshot}</strong>
