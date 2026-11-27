@@ -1,0 +1,111 @@
+/* =========================================================
+   RESPONSIVE LAYER: Desktop / Laptop / Smartphone
+   Load AFTER styles.css (or paste at the very bottom of it).
+   Desktop (1200px and up) keeps your current sizes.
+========================================================= */
+
+/* ---------- 1. All screens: overflow and dark-mode fixes ---------- */
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+
+/* let grid children shrink instead of pushing the page sideways */
+.layout>*,.admin-grid>*,.two-col>*{min-width:0}
+
+/* min(100%, …) stops a card from being wider than the screen */
+.menu-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.orders{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+
+/* tables keep readable columns and scroll sideways inside their box */
+.table-wrap table{min-width:540px}
+
+/* fixed 650px / 1000px heights become "up to" heights */
+.audit-table-scroll{height:auto;max-height:min(650px,70vh)}
+.menu-table-scroll{height:auto;max-height:min(1000px,75vh)}
+
+/* hard-coded light colours -> theme colours (so dark mode works) */
+.audit-table thead,
+.menu-table-scroll table thead{background:var(--soft)}
+.food-image,
+.order-item-image,
+.order-item-placeholder{background:var(--soft)}
+.order-item-details span{color:var(--muted)}
+.password-toggle{color:var(--teal)}
+
+/* ---------- 2. Laptop and tablet (up to 1199px) ---------- */
+@media (max-width:1199px){
+  body{font-size:19px}
+  h2{font-size:1.6rem}
+  h3{font-size:1.35rem}
+  p{font-size:1.15rem}
+
+  .menu-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+  .orders{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+
+  .food-image{height:260px}
+  .admin-menu-image,
+  .admin-menu-image-placeholder{width:160px;height:140px}
+  .order-item-image{width:110px;height:110px}
+
+  .stat-card span{font-size:1.2rem}
+  .stat-card strong{font-size:2.1rem}
+}
+
+/* narrow laptops: slimmer checkout column */
+@media (min-width:900px) and (max-width:1100px){
+  .layout{grid-template-columns:minmax(0,1fr) 320px}
+}
+
+/* ---------- 3. Smartphone (up to 640px) ---------- */
+@media (max-width:640px){
+  body{font-size:16px}
+  h2{font-size:1.45rem}
+  h3{font-size:1.2rem}
+  p{font-size:1.02rem}
+
+  /* header: brand on top, links scroll sideways in one row */
+  .header{padding:.6rem 1rem;gap:.4rem}
+  .brand{font-size:1.15rem}
+  .header nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .header nav::-webkit-scrollbar{display:none}
+  .header nav a,
+  .header nav button{white-space:nowrap;flex:none}
+
+  .container{padding:1rem}
+  .section-head{flex-wrap:wrap;align-items:flex-start}
+  .panel,.checkout{padding:1rem}
+
+  /* hero */
+  .hero{padding:1.5rem 1.25rem;border-radius:16px}
+  .hero-art{width:96px;font-size:2.6rem;box-shadow:0 0 0 8px rgba(255,255,255,.05),0 0 0 16px rgba(185,138,62,.18)}
+
+  /* one column of cards */
+  .menu-grid,.orders{grid-template-columns:1fr}
+  .food-image{height:210px}
+
+  /* stat cards: two per row */
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:.75rem}
+  .stat-card{padding:.85rem}
+  .stat-card span{font-size:1rem}
+  .stat-card strong{font-size:1.7rem}
+
+  /* easier to tap */
+  button{min-height:44px}
+  .qty button{width:40px;height:40px;min-height:0}
+  .table-actions button{min-height:36px}
+  .order-actions button{flex:1 1 auto}
+
+  /* admin images and tables */
+  .admin-menu-image,
+  .admin-menu-image-placeholder{width:84px;height:76px}
+  th,td{padding:.5rem .6rem}
+  .inline-form{flex-direction:column}
+  .staff-controls{width:100%}
+  .staff-controls select{flex:1}
+  .date-control{width:100%}
+
+  /* order item rows */
+  .order-item{gap:10px}
+  .order-item-image{width:76px;height:76px}
+  .order-item-details strong{font-size:16px}
+  .order-item-details span{font-size:14px}
+}
