@@ -93,6 +93,7 @@ create table if not exists public.audit_logs (
 create index if not exists audit_logs_created_idx on public.audit_logs(created_at desc);
 
 -- Atomic order creation. The browser never sends price or total values.
+
 CREATE OR REPLACE FUNCTION public.create_food_order(
   p_order_reference text,
   p_guest_name text,
@@ -100,11 +101,12 @@ CREATE OR REPLACE FUNCTION public.create_food_order(
   p_delivery_location text,
   p_special_instructions text,
   p_items jsonb
-) RETURNS jsonb
+)
+RETURNS jsonb
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
-AS $$
+SET search_path TO 'public'
+AS $function$
 DECLARE
   v_order_id uuid;
   v_subtotal numeric(10,2) := 0;
@@ -158,6 +160,7 @@ BEGIN
       RAISE EXCEPTION 'A selected menu item is unavailable';
     END IF;
 
+    -- Save the menu image together with the order item
     INSERT INTO order_items (
       order_id,
       menu_item_id,
@@ -212,7 +215,8 @@ BEGIN
     'payment_status', 'Unpaid'
   );
 END;
-$$;
+$function$;
+
 
 -- Supabase REST access is disabled for anonymous/authenticated roles in this starter.
 -- API uses the service-role key only in the backend. Keep RLS enabled for defense in depth.
